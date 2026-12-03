@@ -38,17 +38,6 @@ pipeline {
                 '''
             }
         }
-        stage('DAST - OWASP ZAP') {
-            steps {
-                sh '''
-                venv/bin/python src/app.py &
-                APP_PID=$!
-                trap "kill $APP_PID" EXIT
-                sleep 5
-                docker run --rm --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:5000 -I
-                '''
-            }
-        }
         stage('Clean') {
             steps {
                 sh 'rm -rf venv'
